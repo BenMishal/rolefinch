@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14B8A6"/>
+      <stop offset="1" stop-color="#0F766E"/>
+    </linearGradient>
+  </defs>
+  <!-- Full-canvas variant for Windows .ico and favicon -->
+  <rect x="0" y="0" width="1024" height="1024" rx="230" fill="url(#bg)"/>
+  <!-- Rolefinch: a round finch rising up and to the right -->
+  <g transform="translate(512 530) scale(1.2) translate(-512 -530) rotate(-10 512 530)">
+    <path fill="#FFFFFF" d="M724 410 C716 338 652 302 600 306 C538 310 500 358 498 410 C494 462 430 478 368 528 L232 604 L330 644 C346 722 420 754 492 748 C604 740 684 652 704 560 C714 514 728 470 724 410 Z"/>
+    <path fill="#99F6E4" d="M372 622 C410 540 494 488 600 470 C566 548 486 604 372 622 Z"/>
+    <path fill="#F97316" d="M720 396 L808 430 L716 466 Z"/>
+    <circle cx="636" cy="394" r="21" fill="#134E4A"/>
+  </g>
+</svg>
