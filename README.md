@@ -6,7 +6,7 @@
 
 Rolefinch is a desktop app for Mac and Windows. It searches job boards for roles that fit your CV and checks every employer against the UK Home Office Register of Licensed Sponsors.
 
-- Website: https://benmishal.github.io/rolefinch/
+- Website: https://rolefinch.potentialu.co.uk/
 - Download: see [Releases](https://github.com/BenMishal/rolefinch/releases/latest) (free trial included)
 - Help and bug reports: [Issues](https://github.com/BenMishal/rolefinch/issues)
 
