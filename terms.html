@@ -1,24 +1,54 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software" data-radius="soft" data-buttons="arrow" data-motion>
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Terms of use · Rolefinch</title>
-  <meta name="theme-color" content="#0F766E">
-  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
-  <link rel="stylesheet" href="style.css">
-  <script src="config.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Terms of use · Rolefinch</title>
+<meta name="description" content="The terms for using Rolefinch and its licence.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4fbf9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<style>
+:root {
+  --p-bg: #f4fbf9; --p-surface: #e3f2ee; --p-ink: #0f2f2c; --p-muted: #42564f;
+  --p-accent: #0f766e; --p-accent-ink: #f4fbf9; --p-action: #0f766e; --p-action-ink: #f4fbf9;
+  --p-inv-bg: #0f2f2c; --p-inv-surface: #1e3b38; --p-inv-ink: #f4fbf9; --p-inv-muted: #97a7a5;
+  --p-inv-accent: #f4fbf9; --p-inv-accent-ink: #0f2f2c; --p-inv-action: #f4fbf9; --p-inv-action-ink: #0f2f2c;
+  --font-display: "Onest", system-ui, sans-serif; --font-text: "Onest", system-ui, sans-serif;
+  --display-weight: 400; --display-tracking: -0.035em; --display-tracking-xl: -0.04em;
+}
+/* a long text page: not a stack of screens */
+.legal-page { padding: calc(var(--nav) + var(--s-9)) 0 var(--s-9); }
+.legal-page .wrap > * { max-width: 62ch; }
+.legal-page h1 { font: var(--display-weight) var(--t-h2)/1.1 var(--font-display); letter-spacing: var(--display-tracking); margin: 0 0 var(--s-3); }
+.legal-page h2 { font: 500 var(--t-card)/1.3 var(--font-text); margin: var(--s-7) 0 var(--s-3); }
+.legal-page p, .legal-page li { font-size: var(--t-body); line-height: 1.7; }
+.legal-page .updated { color: var(--muted); font-size: var(--t-small); margin-bottom: var(--s-7); }
+.legal-page ul { list-style: disc; padding-left: 1.25em; display: grid; gap: var(--s-2); margin: 0 0 var(--s-4); }
+.nav__bar > .nav__actions { margin-left: auto; }
+.legal-foot { border-top: 1px solid var(--line); padding: var(--s-6) 0 var(--s-8); }
+.legal-foot .wrap { display: flex; flex-wrap: wrap; gap: var(--s-4) var(--s-6); justify-content: space-between; font-size: var(--t-small); }
+.legal-foot nav { display: flex; flex-wrap: wrap; gap: var(--s-5); }
+</style>
+<script src="config.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="./"><img src="assets/icon.svg" alt="" width="34" height="34">Rolefinch</a>
-      <nav class="nav" aria-label="Main"><a class="btn btn-primary btn-sm" href="./#download">Download free</a></nav>
-    </div>
-  </header>
-  <main class="wrap legal" id="main">
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="./"><img src="assets/icon.svg" alt="" width="28" height="28">Rolefinch</a>
+    <div class="nav__actions"><a class="btn btn--primary" href="./#pricing">Get the free trial</a></div>
+  </div>
+</header>
+<main id="top" class="legal-page">
+  <div class="wrap">
     <h1>Terms of use</h1>
     <p class="updated">Last updated: 1 December 2026</p>
+
 
     <h2>1. The licence</h2>
     <p>Buying a Rolefinch licence gives you a personal, non-transferable right to use the app on up to two computers at a time. All 1.x updates are included. You may not resell, share or redistribute licence keys.</p>
@@ -38,12 +68,14 @@
     <p>We may update these terms. The date at the top shows the latest version.</p>
     <h2>Contact</h2>
     <p><a data-link="support" href="#"><span data-email>support</span></a></p>
-  </main>
-  <footer class="site-footer">
-    <div class="wrap">
-      <span>© <span data-year>2026</span> Rolefinch</span>
-      <nav aria-label="Legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a><a data-link="support" href="#">Contact</a></nav>
-    </div>
-  </footer>
+  </div>
+</main>
+<footer class="legal-foot">
+  <div class="wrap">
+    <span>&copy; 2026 Rolefinch</span>
+    <nav aria-label="Legal"><a class="link" href="./">Home</a><a class="link" href="privacy.html">Privacy</a><a class="link" href="terms.html">Terms</a><a class="link" href="refund.html">Refunds</a><a class="link" data-link="support" href="https://github.com/BenMishal/rolefinch/issues">Contact</a></nav>
+  </div>
+</footer>
+<script type="module" src="assets/motion/motion.js"></script>
 </body>
 </html>

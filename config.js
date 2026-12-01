@@ -23,11 +23,9 @@ document.addEventListener("DOMContentLoaded", () => {
       if (c.buyUrl) {
         a.href = c.buyUrl;
       } else {
-        a.removeAttribute("href");
-        a.setAttribute("aria-disabled", "true");
-        a.textContent = "Licences on sale soon";
-        a.style.opacity = "0.6";
-        a.style.cursor = "default";
+        // Licences are not on sale yet: the button asks about them instead.
+        a.href = support;
+        a.firstChild.textContent = "Ask about licences";
       }
       return;
     }

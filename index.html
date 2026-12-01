@@ -1,207 +1,473 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software" data-radius="soft" data-ground="sky" data-buttons="arrow" data-motion>
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rolefinch: find jobs at employers who can sponsor your UK visa</title>
-  <meta name="description" content="Rolefinch searches LinkedIn, Indeed and more for jobs that fit your CV, checks every employer against the UK Home Office register of licensed visa sponsors, and helps you write cover letters with AI. Desktop app for Mac and Windows.">
-  <meta name="theme-color" content="#0F766E">
-  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
-  <meta property="og:title" content="Rolefinch: jobs at employers who can sponsor your UK visa">
-  <meta property="og:description" content="CV-matched job search with a built-in check against the official UK register of licensed visa sponsors. Free trial for Mac and Windows.">
-  <meta property="og:image" content="assets/screenshot-dashboard.webp">
-  <meta property="og:type" content="website">
-  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script src="config.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rolefinch: job search for people who need a UK visa</title>
+<meta name="description" content="A desktop app for Windows and Mac that finds roles matching your CV and marks every employer licensed to sponsor UK work visas.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rolefinch: job search for people who need a UK visa">
+<meta property="og:description" content="Finds roles that fit your CV and marks each employer on the Home Office sponsor register.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4fbf9">
+<!-- <link rel="canonical" href="https://[the client's domain]/"> : no own domain yet (GitHub Pages) -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f4fbf9; --p-surface: #e3f2ee; --p-ink: #0f2f2c; --p-muted: #42564f;
+  --p-accent: #0f766e; --p-accent-ink: #f4fbf9; --p-action: #0f766e; --p-action-ink: #f4fbf9;
+  --p-inv-bg: #0f2f2c; --p-inv-surface: #1e3b38; --p-inv-ink: #f4fbf9; --p-inv-muted: #97a7a5;
+  --p-inv-accent: #f4fbf9; --p-inv-accent-ink: #0f2f2c; --p-inv-action: #f4fbf9; --p-inv-action-ink: #0f2f2c;
+  --font-display: "Onest", system-ui, sans-serif;
+  --font-text: "Onest", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.04em;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="assets/ui/doc/fragment.css">
+<link rel="stylesheet" href="assets/ui/search/fragment.css">
+<link rel="stylesheet" href="assets/ui/toggles/fragment.css">
+<link rel="stylesheet" href="assets/ui/notify/fragment.css">
+<link rel="stylesheet" href="assets/ui/stat/fragment.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/letters-assemble/moment.js">
+<link rel="modulepreload" href="assets/moments/line-carries-colour/moment.js">
+<!-- page CSS: only inside visuals, plus one --p-h per card group -->
+<style>
+  /* the hero's window and its result card (from the collage hero) */
+  .hero__art > .ly-piece--note { left: var(--s-6); bottom: var(--s-6); width: 300px; z-index: 2; }
+  .hero__art > .ly-piece--main .frame__shot { width: 900px; max-width: none; }
+  .hero__proof { font-size: var(--t-small); color: var(--ink); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .hero__proof .ic { width: 20px; height: 20px; }
+  @media (max-width: 1023px) { .hero__art > .ly-piece--note { left: var(--s-4); bottom: var(--s-4); width: 270px; } }
+  /* the app frame: the job list beside the open cover letter (sections-library.md, app-frame) */
+  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+  .app > .app__pane--open > .ui-doc { padding: var(--s-6); }
+  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+  @media (max-width: 1023px) {
+    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .app > .app__pane--list { max-height: 252px; }
+    .app > .app__pane--list::after { display: none; }
+    .app .ui-win__side { display: none; }
+    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+  }
+  @media (max-width: 639px) {
+    .app.ui { grid-template-rows: minmax(0, 1fr); }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border-top: 0; }
+  }
+  .ic-row-plain { display: flex; align-items: center; gap: var(--s-5); margin: 0; }
+  .plan-platforms { display: flex; gap: var(--s-3); align-items: center; margin: 0; }
+  #pricing .card--plan > .plan-actions { margin-top: auto; }
+  /* the steps' card group */
+  #how .panel { --p-h: 300px; }
+  @media (min-width: 640px) and (max-width: 1279px) { #how { --h: 2 } }
+  /* on a phone the steps fill two screens */
+  @media (max-width: 639px) { #how .panel { --p-h: 272px; } }
+  /* screenshots in split frames sit on the lit ground, cut by the frame's right and bottom */
+  /* on a phone a split stacks: the words, then the frame taking what is left of the section */
+  @media (max-width: 1023px) { #sponsors .grid.fill, #letters .grid.fill { grid-template-rows: auto minmax(0, 1fr); } }
+  .frame__shot { display: block; width: 100%; height: auto; border-radius: var(--r-md); box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 24px 48px -28px rgb(15 47 44 / .45); }
+</style>
+<script src="config.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+<!-- type: software (a desktop job-search app: page type software, site-kind software)
+     deal: hero collage, nav nav-centre, close close-type, footer footer-statement, rhythm dark-band, buttons arrow,
+           mark wordmark (replaced by the client's own finch icon), ground sky, palette: the client's own teal
+           (start.mjs brand: the Rolefinch app and icon are teal on a pale mint ground), type onest, radius soft,
+           effect fluted-glass (hero frame), grounds none
+     moments: letters-assemble (#stay, the statement), line-carries-colour (#letters, the dark band)
+     screens: hero 1, app 1, sponsors 1, stay 1, how 1, letters 1, pricing 1, faq 1, footer 1 -->
 
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="./"><img src="assets/icon.svg" alt="" width="34" height="34">Rolefinch</a>
-      <nav class="nav" aria-label="Main">
-        <a class="hide-sm" href="#features">Features</a>
-        <a class="hide-sm" href="#pricing">Pricing</a>
-        <a class="hide-sm" href="#faq">FAQ</a>
-        <a class="btn btn-primary btn-sm" href="#download">Download free</a>
-      </nav>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><img src="assets/icon.svg" alt="" width="28" height="28">Rolefinch</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#app">Product <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Rolefinch</p>
+              <a href="#app">Matches<span>Jobs ranked against your CV</span></a>
+              <a href="#sponsors">Sponsor check<span>The Home Office register, daily</span></a>
+              <a href="#letters">Cover letters<span>Drafted with your Gemini key</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Getting started</p>
+              <a href="#how">Three steps<span>CV, cities, then matches</span></a>
+              <a href="#faq">Questions<span>Installing, keys and data</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="#app">
+              <div class="panel"><img class="frame__img" src="assets/screenshot-dashboard-640.webp" width="640" height="400" alt="Rolefinch's dashboard with data analyst jobs, each marked as a UK visa sponsor" loading="lazy"></div>
+              <span class="t-card">The dashboard</span>
+              <span class="t-small muted">Every match with its sponsor status</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#sponsors">Sponsors</a></div>
+      <div class="nav__item"><a class="nav__link" href="#pricing">Pricing</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#pricing">Get the free trial</a>
     </div>
-  </header>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
 
-  <main id="main">
-    <!-- Hero -->
-    <section class="hero" id="download">
-      <div class="wrap">
-        <span class="eyebrow">For job seekers who need a UK work visa</span>
-        <h1>Find jobs at employers who can sponsor your visa</h1>
-        <p class="lead">Rolefinch searches LinkedIn, Indeed and other job boards for roles that fit your CV, then checks every employer against the UK Home Office register of licensed sponsors. Stop applying to companies that can't hire you.</p>
-        <div class="cta-row">
-          <a class="btn btn-accent" data-link="windows" href="#">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>
-            Download for Windows
-          </a>
-          <a class="btn btn-primary" data-link="mac" href="#">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>
-            Download for Mac
-          </a>
-        </div>
-        <p class="cta-note">Free trial: 3 job searches, no card needed. Windows 10/11 or macOS 11+ (Apple Silicon).</p>
-        <img class="shot" src="assets/screenshot-dashboard.webp" width="1440" height="900"
-             alt="Rolefinch dashboard showing data analyst jobs in London and Manchester, each marked UK visa sponsor">
+<main id="top">
+  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">Job search for people who need a UK visa</h1>
+        <p class="hero__lead">Rolefinch searches LinkedIn, Indeed and other job boards for roles that fit your CV, then checks each employer against the Home Office sponsor register.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#pricing">Get the free trial<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#how">See how it works</a></div>
+        <p class="hero__proof">Free for 3 searches, then $15 once.</p>
       </div>
-    </section>
-
-    <!-- How it works -->
-    <section aria-labelledby="how-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="how-title">Set up in five minutes</h2>
-          <p>No account to create. Everything runs on your own computer.</p>
+      <div class="hero__art span-6 start-7" data-fx="fluted-glass" data-fx-seed="47" role="img" aria-label="Rolefinch's dashboard with data analyst jobs in London and Manchester marked as UK visa sponsors, and a card showing 19 of 400 jobs at licensed sponsors">
+        <div class="ly-piece ly-piece--main" aria-hidden="true">
+          <img class="frame__shot" src="assets/screenshot-dashboard.webp" width="1440" height="900" alt="" fetchpriority="high" data-source="client" data-subject="Rolefinch dashboard">
         </div>
-        <div class="grid grid-3">
-          <div class="card"><span class="step-num">1</span><h3>Upload your CV</h3><p>Rolefinch reads your skills and experience and suggests the job titles to search for. Edit them as you like.</p></div>
-          <div class="card"><span class="step-num">2</span><h3>Pick where to work</h3><p>Choose a region or cities, and switch on <strong>UK visa sponsors only</strong> if you need sponsorship.</p></div>
-          <div class="card"><span class="step-num">3</span><h3>Get your matches</h3><p>See new jobs ranked by how well they fit your CV, then draft a cover letter and outreach message in one click.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Features -->
-    <section id="features" aria-labelledby="features-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="features-title">Built for international job seekers</h2>
-        </div>
-        <div class="grid grid-2">
-          <div class="card">
-            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
-            <h3>Official visa-sponsor check</h3>
-            <p>Every employer is matched against the UK Home Office Register of Licensed Sponsors, refreshed daily from GOV.UK, and labelled with the visa routes it holds (for example Skilled Worker).</p>
-          </div>
-          <div class="card">
-            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
-            <h3>Many job boards, one list</h3>
-            <p>Searches LinkedIn, Indeed, Google Jobs and remote-job boards together, removes duplicates, and only shows jobs you haven't seen before.</p>
-          </div>
-          <div class="card">
-            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></span>
-            <h3>Cover letters with AI</h3>
-            <p>Generate a CV review, a tailored cover letter and a LinkedIn message for any job, using your own free Google Gemini key. No subscription.</p>
-          </div>
-          <div class="card">
-            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
-            <h3>Private by design</h3>
-            <p>Your CV and results stay on your computer. Rolefinch has no accounts and no cloud database.</p>
+        <div class="ly-piece ly-piece--note" aria-hidden="true">
+          <div class="ui ui-panel ui-stat" data-ui="stat" data-from="12" data-to="19">
+            <div class="ui-stat__head">
+              <div class="ui-stat__top">
+                <span class="ui-stat__label">Jobs at licensed sponsors</span>
+                <span class="ui-stat__range">This search</span>
+              </div>
+              <div class="ui-stat__line">
+                <span class="ui-stat__num" data-stat-num>19</span>
+                <span class="ui-stat__sub">of 400 jobs on 12 boards</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-    </section>
+    </div></div>
+  </section>
 
-    <!-- Comparison -->
-    <section aria-labelledby="compare-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="compare-title">Searching by hand vs Rolefinch</h2>
-        </div>
-        <div class="table-scroll">
-          <table class="compare">
-            <thead><tr><th scope="col"></th><th scope="col">Searching by hand</th><th scope="col">Rolefinch</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Job boards</th><td>Open each site and repeat every search</td><td>One search across several boards</td></tr>
-              <tr><th scope="row">Can they sponsor me?</th><td>Look each company up on the GOV.UK register</td><td>Checked automatically for every job</td></tr>
-              <tr><th scope="row">Is it a fit?</th><td>Read every description</td><td>Ranked against your CV</td></tr>
-              <tr><th scope="row">Cover letter</th><td>Write each one from scratch</td><td>A tailored first draft in one click</td></tr>
-              <tr><th scope="row">Cost</th><td>Your evenings</td><td>Free trial, then a one-time <span data-price>$15</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- Pricing -->
-    <section id="pricing" aria-labelledby="pricing-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="pricing-title">Simple pricing</h2>
-          <p>Pay once. No subscription.</p>
-        </div>
-        <div class="grid grid-2" style="max-width: 820px; margin-inline: auto;">
-          <div class="card plan">
-            <h3>Free trial</h3>
-            <p class="price">$0</p>
-            <ul>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>3 job searches</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>3 AI cover-letter sets</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>UK visa-sponsor check included</li>
-            </ul>
-            <a class="btn btn-ghost" href="#download">Download free</a>
-          </div>
-          <div class="card plan featured">
-            <h3>Full licence</h3>
-            <p class="price"><span data-price>$15</span> <small>one-time</small></p>
-            <ul>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Unlimited job searches</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Unlimited AI documents (your free Gemini key)</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Use on 2 computers</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>All 1.x updates free</li>
-            </ul>
-            <a class="btn btn-accent" data-link="buy" href="#">Buy licence</a>
-            <p class="cta-note" style="text-align:center">Cards, UPI and more via Dodo Payments. 14-day refund.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section id="faq" aria-labelledby="faq-title">
-      <div class="wrap">
-        <div class="section-head"><h2 id="faq-title">Questions</h2></div>
-        <div class="faq">
-          <details>
-            <summary>Windows says "Windows protected your PC". Is it safe?</summary>
-            <p>Yes. Windows shows this for new apps from small developers that aren't yet widely downloaded. Click <strong>More info</strong>, then <strong>Run anyway</strong>. You only need to do this once.</p>
-          </details>
-          <details>
-            <summary>My Mac says the app can't be opened.</summary>
-            <p>Unzip the download, move Rolefinch to Applications, then <strong>right-click</strong> it and choose <strong>Open</strong>, then <strong>Open</strong> again. macOS remembers your choice. On newer macOS versions you may need System Settings → Privacy &amp; Security → <strong>Open Anyway</strong>.</p>
-          </details>
-          <details>
-            <summary>Does "UK visa sponsor" mean the job comes with sponsorship?</summary>
-            <p>It means the employer holds a UK sponsor licence, so it <em>can</em> sponsor a visa. Whether a particular role offers sponsorship is up to the employer, so check the job description or ask them.</p>
-          </details>
-          <details>
-            <summary>Do I need to pay for Google Gemini?</summary>
-            <p>No. Google AI Studio gives free API keys with a generous free allowance. The app shows you how to get one in two minutes. Job searching works without a key at all.</p>
-          </details>
-          <details>
-            <summary>Where does my data go?</summary>
-            <p>Your CV, settings and results are stored only on your computer. Rolefinch contacts job boards to search, GOV.UK for the sponsor register, Google Gemini (with your key) when you generate documents, and Dodo Payments to check your licence. See the <a href="privacy.html">privacy policy</a>.</p>
-          </details>
-          <details>
-            <summary>Can I get a refund?</summary>
-            <p>Yes, within 14 days of purchase, no questions asked. See the <a href="refund.html">refund policy</a>.</p>
-          </details>
-          <details>
-            <summary>How do I contact you?</summary>
-            <p>Reach us at <a data-link="support" href="#"><span data-email>support</span></a>. We usually reply within two working days.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
+  <section class="section" id="app" aria-labelledby="app-h">
     <div class="wrap">
-      <span>© <span data-year>2026</span> Rolefinch. Not affiliated with the UK Home Office, LinkedIn or Indeed.</span>
-      <nav aria-label="Legal">
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
-        <a href="refund.html">Refunds</a>
-        <a data-link="support" href="#">Contact</a>
-      </nav>
+      <div class="grid">
+        <h2 class="span-5" id="app-h">Rolefinch shows each sponsor licence beside the job</h2>
+        <div class="span-6 start-7 stack-4">
+          <p class="t-lead">Pick a job on the left. Rolefinch shows how it fits your CV, which visa routes the employer holds, and a cover letter drafted for it.</p>
+          <a class="link" href="#how">See the three steps</a>
+        </div>
+      </div>
+      <div class="ui app fill" role="img" aria-label="Rolefinch's job list beside a cover letter drafted for a data analyst job at Jacobs, with the employer's Skilled Worker licence marked" data-ui-pause-host>
+        <div class="app__pane app__pane--list">
+          <div class="ui ui-panel ui-win" data-ui="window" data-open="New" data-work="Checking" data-done="Sponsor">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb"><img src="assets/icon.svg" alt="" width="14" height="14" class="ui-brand" loading="lazy">Rolefinch <i>/</i> <b>Matches</b></span>
+              <span class="ui-spacer"></span>
+              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Search</span><span class="ui-kbd">/</span></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Matches<em>22</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4.5 2.5h7v11l-3.5-2.5-3.5 2.5z"/></svg>Saved<em>3</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Applied<em>2</em></span>
+                <span class="ui-win__label">Cities</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>London</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Manchester</span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>Employer</span><span>Role</span><span>Status</span><span>Posted</span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">JA</span><span class="ui-win__who">Jacobs</span><span class="ui-win__sub">Data Analyst · Manchester</span><span class="ui-win__st" data-st>New</span><span class="ui-win__age">1d</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">LH</span><span class="ui-win__who">Lawhive</span><span class="ui-win__sub">Data Analyst, Product · London</span><span class="ui-win__st" data-st>New</span><span class="ui-win__age">2d</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">MG</span><span class="ui-win__who">M&amp;G</span><span class="ui-win__sub">Business Analyst · London</span><span class="ui-win__st" data-st>New</span><span class="ui-win__age">2d</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">GX</span><span class="ui-win__who">GXO Logistics</span><span class="ui-win__sub">MI Data Analyst · Burnley</span><span class="ui-win__st is-done" data-st>Sponsor</span><span class="ui-win__age">3d</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">CF</span><span class="ui-win__who">Cloudflare</span><span class="ui-win__sub">Data Analyst · London</span><span class="ui-win__st is-done" data-st>Sponsor</span><span class="ui-win__age">3d</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">EN</span><span class="ui-win__who">ENGIE UK</span><span class="ui-win__sub">Data Analyst · Rudheath</span><span class="ui-win__st is-done" data-st>Sponsor</span><span class="ui-win__age">4d</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">NP</span><span class="ui-win__who">Network Plus</span><span class="ui-win__sub">Business Analyst · Battle</span><span class="ui-win__st is-done" data-st>Sponsor</span><span class="ui-win__age">4d</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">VM</span><span class="ui-win__who">Veremark</span><span class="ui-win__sub">Data Analyst, Platform · UK</span><span class="ui-win__st is-done" data-st>Sponsor</span><span class="ui-win__age">5d</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">RA</span><span class="ui-win__who">Recruitment agency</span><span class="ui-win__sub">Data Analyst · London</span><span class="ui-win__st is-you" data-st>Not listed</span><span class="ui-win__age">5d</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">JA</span><span class="ui-win__who">Jacobs</span><span class="ui-win__sub">Data Analyst (D&amp;D UK) · Manchester</span><span class="ui-win__st is-done" data-st>Sponsor</span><span class="ui-win__age">6d</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open" data-ui-loop>
+          <div class="ui ui-doc" data-ui="doc">
+            <article class="ui-doc__page">
+              <div class="ui-doc__label">Cover letter draft · Data Analyst at Jacobs, Manchester</div>
+              <div class="ui-doc__title">Dear hiring team,</div>
+              <div class="ui-doc__text">I am applying for the Data Analyst role in Manchester. For the last <mark class="ui-doc__mark is-on">four years I have built Power BI dashboards</mark> that finance and operations teams use every week.</div>
+              <div class="ui-doc__text">Your advert asks for SQL and stakeholder reporting. At my current employer I wrote the SQL behind monthly reporting for 14 regional managers and ran the requirement sessions with them.</div>
+              <div class="ui-doc__text">I am <mark class="ui-doc__mark" data-kind="Sponsor" data-msg="Jacobs holds a Skilled Worker licence." data-where="Home Office register, checked today">eligible for a Skilled Worker visa</mark> and can start within four weeks of an offer.</div>
+              <div class="ui-doc__text">I would welcome the chance to talk about how my reporting work fits your team's plans for next year.</div>
+              <div class="ui-doc__text">Yours sincerely,</div>
+            </article>
+            <aside class="ui-doc__note ui-panel is-on" aria-live="polite">
+              <div class="ui-doc__kind"><span class="ui-doc__dot"></span><span data-doc-kind>From your CV</span></div>
+              <div class="ui-doc__msg" data-doc-msg>Matches "Power BI" and "reporting" in the advert.</div>
+              <div class="ui-doc__where" data-doc-where>Your CV, page 1</div>
+            </aside>
+          </div>
+        </div>
+      </div>
     </div>
-  </footer>
+  </section>
+
+  <section class="section" id="sponsors" style="--hm: 2" aria-labelledby="sponsors-h">
+    <div class="wrap">
+      <div class="grid fill">
+        <div class="span-5 stack-6">
+          <h2 id="sponsors-h">A sponsor check against the Home Office register</h2>
+          <p class="t-lead">Rolefinch downloads the Home Office Register of Licensed Sponsors each day and matches every employer by name. Switch on UK sponsors only and the rest drop away.</p>
+          <ul class="stack-3 t-body">
+            <li>Over 140,000 register entries, refreshed daily from GOV.UK.</li>
+            <li>Each employer's visa routes, such as Skilled Worker.</li>
+            <li>Only jobs based in the UK.</li>
+            <li>Jobs from LinkedIn, Indeed, Google Jobs and remote boards.</li>
+          </ul>
+          <p class="ic-row-plain"><img class="ic ic-28" src="assets/icons/linkedin.svg" alt="LinkedIn" width="28" height="28" loading="lazy"><img class="ic ic-28 ic-tall" src="assets/icons/indeed.svg" alt="Indeed" width="20" height="28" loading="lazy"></p>
+          <a class="link" href="#faq">Read what a licence means</a>
+        </div>
+        <div class="frame frame--split frame--lit span-6 start-7" data-visual>
+          <div class="stage stage--fade-b">
+            <div class="at-rise to-edge" style="--w:520px;--ay:56px">
+              <img class="frame__shot" src="assets/screenshot-setup.webp" width="628" height="736" alt="Rolefinch's search settings: job titles, region UK, London and Manchester, and the option to show only UK employers that can sponsor a visa, switched on" loading="lazy" data-source="client" data-subject="Rolefinch search settings">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="stay" data-moment="letters-assemble" aria-labelledby="stay-h">
+    <div class="wrap">
+      <h2 class="mo-la__type" id="stay-h">Apply where you can stay</h2>
+      <p class="mo-la__sub">A sponsor licence means the employer can hire people on a UK work visa. Rolefinch shows it before you spend an evening on the application.</p>
+    </div>
+  </section>
+
+  <section class="section" id="how" style="--hm: 2" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="how-h">Set up Rolefinch in 3 steps</h2></div>
+      <div class="grid">
+        <article class="card card--row card--open span-4 m-nolift">
+          <span class="step-num">1</span>
+          <h3>Upload your CV to Rolefinch</h3>
+          <p>Rolefinch reads your skills from a PDF or Word file and suggests the job titles to search.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:max(24px, 50% - 190px);--ay:40px;--ay-sm:16px" data-ui-loop>
+              <div class="ui ui-panel ui-search" data-ui="search">
+                <div class="ui-search__field">
+                  <svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+                  <span class="ui-search__q"><span data-search-q>SQL, Power BI, 4 years</span><i class="ui-search__caret"></i></span>
+                  <kbd class="ui-search__kbd">CV</kbd>
+                </div>
+                <div class="ui-search__group">Job titles from your CV</div>
+                <ul class="ui-search__list" data-search-list>
+                  <li class="ui-search__row is-sel"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t"><b>Data</b> analyst</span><span class="ui-search__m">SQL</span></li>
+                  <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t"><b>Business intelligence</b> analyst</span><span class="ui-search__m">Power BI</span></li>
+                  <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t"><b>Business</b> analyst</span><span class="ui-search__m">Excel</span></li>
+                </ul>
+                <div class="ui-search__foot"><span><kbd>&uarr;</kbd><kbd>&darr;</kbd> to move</span><span><kbd>Enter</kbd> to add</span></div>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-4 m-nolift">
+          <span class="step-num">2</span>
+          <h3>Set cities and the sponsor check</h3>
+          <p>Pick a region or your own cities, then switch on UK sponsors only.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-corner" style="--ax:32px;--ay:40px">
+              <div class="ui ui-panel ui-toggles" data-ui="toggles">
+                <div class="ui-head">
+                  <svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13 4v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V4z"/><path d="m5.8 8 1.6 1.6 3-3.2"/></svg>
+                  <div class="ui-title">Search settings</div><span class="ui-spacer"></span><div class="ui-meta" data-tg-count>3 of 4 on</div>
+                </div>
+                <ul class="ui-toggles__list">
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">UK visa sponsors only</span><span class="ui-tg__sub">Home Office register</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="UK visa sponsors only" tabindex="-1"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">London</span><span class="ui-tg__sub">Including Greater London</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="London" tabindex="-1"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Manchester</span><span class="ui-tg__sub">City and nearby towns</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Manchester" tabindex="-1"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Remote jobs</span><span class="ui-tg__sub">Often no sponsorship</span></span><button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Remote jobs" tabindex="-1"><i></i></button></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-4 m-nolift">
+          <span class="step-num">3</span>
+          <h3>Review new matches</h3>
+          <p>New jobs arrive ranked against your CV, each marked when its employer sponsors.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:24px;--ay:calc(100% - 180px);--ay-sm:calc(100% - 180px)">
+              <div class="ui ui-notify" data-ui="notify">
+                <ul class="ui-notify__list" data-notify-list>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">19 new matches<time>now</time></span><span class="ui-note__body">London and Manchester, sponsors only</span></span><span class="ui-btn ui-btn--sm ui-note__btn">Open</span></li>
+                  <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="1">JA</span><span class="ui-note__text"><span class="ui-note__title">Jacobs holds a licence<time>now</time></span><span class="ui-note__body">Skilled Worker route</span></span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Cover letter ready<time>2m</time></span><span class="ui-note__body">Data Analyst at Jacobs</span></span></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="letters" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}' aria-labelledby="letters-h">
+    <div class="wrap">
+      <div class="grid fill">
+        <div class="span-5 stack-6">
+          <h2 id="letters-h">Cover letters drafted with your Gemini key</h2>
+          <p class="t-lead">For any job, Rolefinch drafts a CV review, a cover letter and a LinkedIn message from your CV and the advert. It uses your own free Google Gemini key, so there is no subscription.</p>
+          <ul class="stack-3 t-body">
+            <li>Keys are free from Google AI Studio.</li>
+            <li>Your CV stays on your computer.</li>
+          </ul>
+          <a class="link" href="privacy.html">Read the privacy policy</a>
+        </div>
+        <div class="frame frame--split frame--lit span-6 start-7" data-visual>
+          <div class="stage stage--fade-b">
+            <div class="at-rise to-edge" style="--w:520px;--ay:56px">
+              <img class="frame__shot" src="assets/screenshot-gemini.webp" width="628" height="694" alt="Rolefinch's setup step for a Gemini key: open Google AI Studio, create a key, then paste it and choose Test and save" loading="lazy" data-source="client" data-subject="Rolefinch Gemini key setup">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing" style="--hm: 2" aria-labelledby="pricing-h">
+    <div class="wrap">
+      <div class="grid fill">
+        <div class="span-4 stack-4">
+          <h2 id="pricing-h">Pricing</h2>
+          <p class="t-lead">Pay once. Both include the UK sponsor check and every 1.x update.</p>
+          <a class="link" href="refund.html">Read the refund policy</a>
+        </div>
+        <article class="card card--plan is-featured span-4 start-5 m-nolift">
+          <h3>Free trial</h3>
+          <p>To try Rolefinch on your own job search</p>
+          <p class="price"><span class="t-stat">$0</span></p>
+          <ul class="checks stack-3">
+            <li>3 job searches</li>
+            <li>3 AI document sets</li>
+            <li>The UK sponsor check</li>
+            <li>No card needed</li>
+            <li>Windows 10 and 11, Apple Silicon Macs</li>
+          </ul>
+          <p class="plan-platforms"><img class="ic ic-24" src="assets/icons/microsoft-windows-icon.svg" alt="Windows" width="24" height="24" loading="lazy"><img class="ic ic-24 ic-ink" src="assets/icons/apple.svg" alt="macOS" width="20" height="24" loading="lazy"></p>
+          <div class="stack-3 plan-actions">
+            <a class="btn btn--primary" data-link="windows" href="https://github.com/BenMishal/rolefinch/releases/latest/download/Rolefinch-Setup.exe">Download for Windows</a>
+            <a class="btn btn--secondary" data-link="mac" href="https://github.com/BenMishal/rolefinch/releases/latest/download/Rolefinch-mac.zip">Download for Mac</a>
+          </div>
+        </article>
+        <article class="card card--plan span-4 start-9 m-nolift">
+          <h3>Licence</h3>
+          <p>For your whole job search</p>
+          <p class="price"><span class="t-stat">$15</span><span class="t-small muted">once</span></p>
+          <ul class="checks stack-3">
+            <li>Unlimited job searches</li>
+            <li>Unlimited AI documents with your key</li>
+            <li>Use it on 2 computers</li>
+            <li>Every 1.x update</li>
+            <li>Refund within 14 days</li>
+          </ul>
+          <div class="stack-3 plan-actions">
+            <a class="btn btn--secondary" data-link="buy" href="#pricing">Buy a licence</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-4">
+          <h2 id="faq-h">Questions</h2>
+          <p class="t-lead">Installing, keys and what happens to your CV.</p>
+          <a class="link" data-link="support" href="https://github.com/BenMishal/rolefinch/issues">Ask a question</a>
+          <p class="ic-row-plain"><img class="ic ic-40" src="assets/icons/google-gemini-icon.svg" alt="Google Gemini" width="40" height="40" loading="lazy"><img class="ic ic-40" src="assets/icons/microsoft-windows-icon.svg" alt="Windows" width="40" height="40" loading="lazy"><img class="ic ic-40 ic-ink" src="assets/icons/apple.svg" alt="macOS" width="33" height="40" loading="lazy"></p>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>Does a sponsor licence mean the job has visa sponsorship?</h3><p>No. It means the employer can sponsor workers. Check the advert, or ask the employer whether this role does.</p></div>
+          <div class="faq__item"><h3>Is the Gemini key free?</h3><p>Yes. Google AI Studio gives free keys, and Rolefinch shows you how to get one. Job search works without a key.</p></div>
+          <div class="faq__item"><h3>How do I install the desktop app on Windows?</h3><p>Run the installer. If Windows says it protected your PC, choose More info, then Run anyway. You do this once.</p></div>
+          <div class="faq__item"><h3>How do I open the desktop app on a Mac?</h3><p>Unzip it, move it to Applications, then right-click it and choose Open. It needs a Mac with Apple Silicon (M1 or newer).</p></div>
+          <div class="faq__item"><h3>Where does Rolefinch keep my CV?</h3><p>On your computer. Rolefinch sends it only to Google Gemini, with your key, when you ask for a cover letter.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--statement" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Find UK jobs at employers who sponsor</h2>
+        <p class="t-small muted">Free for 3 searches. No card needed.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="#pricing">Get the free trial<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><img src="assets/icon.svg" alt="" width="28" height="28" loading="lazy">Rolefinch</a>
+          <p class="footer__lede">A desktop app for job seekers who need a UK work visa.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Product</h3><ul><li><a href="#app">Matches</a></li><li><a href="#sponsors">Sponsor check</a></li><li><a href="#letters">Cover letters</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Get it</h3><ul><li><a href="#how">Three steps</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Help</h3><ul><li><a href="#faq">Questions</a></li><li><a href="refund.html">Refunds</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Legal</h3><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Rolefinch</span>
+        <span>Product names and logos are trademarks of their owners. Not affiliated with the Home Office.</span>
+        <div class="socials"></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="#pricing">Get the free trial</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
 </body>
 </html>
