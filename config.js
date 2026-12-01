@@ -9,7 +9,7 @@ window.ROLEFINCH = {
   windowsUrl: "https://github.com/BenMishal/rolefinch/releases/latest/download/Rolefinch-Setup.exe",
   // Where customers reach you, e.g. a dedicated free Gmail like rolefinch.help@gmail.com.
   // Leave empty to send people to GitHub Issues instead.
-  supportEmail: "",
+  supportEmail: "support@potentialu.co.uk",
   supportFallbackUrl: "https://github.com/BenMishal/rolefinch/issues",
   price: "$15",
 };
