@@ -3,7 +3,7 @@
 window.ROLEFINCH = {
   // Dodo Payments checkout link for the Rolefinch product (Products → your product → checkout link).
   // Leave empty until Dodo approves your account: Buy buttons then say "Licences on sale soon".
-  buyUrl: "",
+  buyUrl: "https://checkout.dodopayments.com/buy/pdt_0NtCfK1mBDzAxBjDDAqUH?quantity=1",
   // Free downloads (GitHub Releases on this repo; "latest/download" always points at the newest release)
   macUrl: "https://github.com/BenMishal/rolefinch/releases/latest/download/Rolefinch-mac.zip",
   windowsUrl: "https://github.com/BenMishal/rolefinch/releases/latest/download/Rolefinch-Setup.exe",
