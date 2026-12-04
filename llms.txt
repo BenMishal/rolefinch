@@ -1,0 +1,30 @@
+# Rolefinch
+
+> Rolefinch is a desktop job search app for Windows and Mac for people who need a UK work visa (for example international students, Graduate visa holders and overseas applicants for the Skilled Worker visa). It finds jobs that match your CV and marks every employer on the UK Home Office Register of Licensed Sponsors.
+
+Made by PotentialU Education (https://potentialu.co.uk), UK.
+
+## What it does
+- Searches LinkedIn, Indeed, Glassdoor, Google Jobs and remote job boards in one go, for the job titles and UK cities you choose.
+- Checks each employer against the Home Office Register of Licensed Sponsors (workers), and can show only jobs at licensed sponsors.
+- Ranks jobs against the skills in your CV.
+- Drafts a CV review, cover letter and outreach message for a job, using the user's own free Google Gemini API key.
+- Keeps the CV and results on the user's own computer. No account is needed.
+
+Note: a sponsor licence means an employer can sponsor workers; it does not guarantee a particular job offers sponsorship.
+
+## Price
+- Free trial: 3 job searches and 3 AI document sets, no card needed.
+- Lifetime licence: $15 once, for up to 2 computers, every 1.x update, refund within 14 days.
+
+## Get it
+- Website: https://rolefinch.potentialu.co.uk/
+- Microsoft Store (Windows 10 and 11): https://apps.microsoft.com/detail/9N1893645V0T
+- Mac (Apple Silicon, macOS 11+) and Windows installer: https://github.com/BenMishal/rolefinch/releases/latest
+- Buy a licence: https://checkout.dodopayments.com/buy/pdt_0NtCfK1mBDzAxBjDDAqUH?quantity=1
+
+## More
+- [Guide: how to find UK jobs with visa sponsorship](https://rolefinch.potentialu.co.uk/uk-visa-sponsorship-jobs.html)
+- [Privacy policy](https://rolefinch.potentialu.co.uk/privacy.html)
+- [Refund policy](https://rolefinch.potentialu.co.uk/refund.html)
+- Support: support@potentialu.co.uk
